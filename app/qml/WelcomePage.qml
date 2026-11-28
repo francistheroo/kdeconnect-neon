@@ -12,6 +12,22 @@ import org.kde.kirigamiaddons.formcard as FormCard
 
 FormCard.FormCardPage {
     id: root
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#080d1d" }
+            GradientStop { position: 0.55; color: "#11152e" }
+            GradientStop { position: 1.0; color: "#080b18" }
+        }
+        Rectangle {
+            width: parent.width * 0.65
+            height: width
+            radius: width / 2
+            x: parent.width * 0.48
+            y: -height * 0.62
+            color: "#5034d8"
+            opacity: 0.10
+        }
+    }
 
 
     Kirigami.Icon {
