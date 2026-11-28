@@ -39,11 +39,8 @@ Kirigami.ScrollablePage {
     actions: [
         Kirigami.Action {
             icon.name: "network-disconnect"
-            onTriggered: {
-                root.currentDevice.unpair()
-                pageStack.pop(0)
-            }
-            text: i18nd("kdeconnect-app", "Unpair")
+            onTriggered: removePairedDeviceDialog.open()
+            text: i18nd("kdeconnect-app", "Remove paired device")
             visible: root.currentDevice && root.currentDevice.isPaired
         },
         Kirigami.Action {
@@ -314,6 +311,26 @@ Kirigami.ScrollablePage {
             visible: root.currentDevice && !root.currentDevice.isReachable
             text: i18nd("kdeconnect-app", "This device is not reachable")
             anchors.centerIn: parent
+        }
+    }
+
+    QQC2.Dialog {
+        id: removePairedDeviceDialog
+        title: i18nd("kdeconnect-app", "Remove paired device?")
+        modal: true
+        anchors.centerIn: parent
+        standardButtons: QQC2.Dialog.Yes | QQC2.Dialog.Cancel
+
+        contentItem: QQC2.Label {
+            text: i18nd("kdeconnect-app", "This will remove the pairing with %1. You will need to pair this device again to reconnect.", root.currentDevice ? root.currentDevice.name : "")
+            wrapMode: Text.WordWrap
+        }
+
+        onAccepted: {
+            if (root.currentDevice && root.currentDevice.isPaired) {
+                root.currentDevice.unpair()
+            }
+            pageStack.pop(0)
         }
     }
 
