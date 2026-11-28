@@ -18,6 +18,23 @@ Kirigami.ScrollablePage {
     property QtObject currentDevice
     title: currentDevice.name
 
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#080d1d" }
+            GradientStop { position: 0.52; color: "#11152c" }
+            GradientStop { position: 1.0; color: "#080b18" }
+        }
+        Rectangle {
+            width: parent.width * 0.46
+            height: width
+            radius: width / 2
+            x: parent.width * 0.68
+            y: -height * 0.58
+            color: "#00bfff"
+            opacity: 0.07
+        }
+    }
+
     BatteryInfo {
         id: batteryInfo
         device: root.currentDevice
