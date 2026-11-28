@@ -1,0 +1,48 @@
+name: Ubuntu Connect Linux build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ubuntu-connect-source
+    paths:
+      - '**.cpp'
+      - '**.h'
+      - '**.qml'
+      - '**.cmake'
+      - 'CMakeLists.txt'
+      - '.github/workflows/ubuntu-connect-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Configure and compile Ubuntu Connect
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies on the temporary GitHub runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config extra-cmake-modules \
+            qt6-base-dev qt6-declarative-dev qt6-multimedia-dev \
+            qt6-wayland-dev qt6-wayland-dev-tools qt6-tools-dev qt6-tools-dev-tools \
+            libwayland-dev wayland-protocols libxkbcommon-dev libdbus-1-dev \
+            libkf6coreaddons-dev libkf6config-dev libkf6i18n-dev \
+            libkf6itemmodels-dev libkf6contacts-dev libkf6kirigami-dev \
+            libkf6dbusaddons-dev libkf6notifications-dev libkf6iconthemes-dev \
+            libkf6kio-dev libkf6service-dev libkf6solid-dev libkf6people-dev \
+            libkf6windowsystem-dev libkf6package-dev libkf6statusnotifieritem-dev \
+            libkf6colorscheme-dev libkf6guiaddons-dev libkf6crash-dev \
+            libkf6widgetsaddons-dev kirigami-addons-dev
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DWITH_X11=OFF -DWITH_PULSEAUDIO=OFF
+
+      - name: Compile
+        run: cmake --build build --parallel 2
