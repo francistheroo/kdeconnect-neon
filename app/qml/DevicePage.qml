@@ -84,6 +84,8 @@ Kirigami.ScrollablePage {
         section.property: "section"
         section.delegate: Kirigami.ListSectionHeader {
             width: ListView.view.width
+            topPadding: 10
+            bottomPadding: 4
             text: switch (section) {
                 case "action":
                     return i18nc("@title:group device page section header", "Actions");
@@ -94,6 +96,9 @@ Kirigami.ScrollablePage {
             }
         }
         Accessible.role: Accessible.List
+        spacing: 8
+        leftMargin: 8
+        rightMargin: 8
 
         model: DelegateModel{
             id: pluginModel
@@ -119,8 +124,19 @@ Kirigami.ScrollablePage {
                 Accessible.role: modelData.clickable ? Accessible.Button : Accessible.StaticText
                 icon.name: modelData.iconName
                 highlighted: false
-                icon.color: "transparent"
-                width: pluginsListView.width
+                icon.color: modelData.clickable ? "#39dcff" : "#8290ad"
+                width: pluginsListView.width - pluginsListView.leftMargin - pluginsListView.rightMargin
+                height: 48
+                leftPadding: 14
+                rightPadding: 14
+                palette.text: "#edf5ff"
+                palette.highlightedText: "#ffffff"
+                background: Rectangle {
+                    radius: 10
+                    color: pluginDelegate.down ? "#183b53" : (pluginDelegate.hovered ? "#172b45" : "#101a30")
+                    border.width: modelData.clickable ? 1 : 0
+                    border.color: pluginDelegate.hovered ? "#39dcff" : "#263653"
+                }
                 enabled: true
                 hoverEnabled: modelData.clickable
                 focusPolicy: modelData.clickable ? Qt.StrongFocus : Qt.NoFocus
