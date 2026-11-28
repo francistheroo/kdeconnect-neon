@@ -90,6 +90,11 @@ Kirigami.ApplicationWindow {
             }
         }
         Kirigami.Theme.colorSet: Kirigami.Theme.Window
+        background: Rectangle {
+            color: "#0b1224"
+            border.color: "#263b62"
+            border.width: 1
+        }
 
         handleClosedIcon.source: modal ? null : "sidebar-expand-left"
         handleOpenIcon.source: modal ? null : "sidebar-collapse-left"
@@ -105,12 +110,22 @@ Kirigami.ApplicationWindow {
             QQC2.ToolBar {
                 Layout.fillWidth: true
                 Layout.preferredHeight: pageStack.globalToolBar.preferredHeight
+                palette.window: "#0b1224"
+                palette.windowText: "#edf5ff"
+                palette.button: "#14213a"
+                palette.buttonText: "#edf5ff"
+                background: Rectangle {
+                    color: "#0b1224"
+                    border.color: "#263b62"
+                    border.width: 1
+                }
 
                 contentItem: RowLayout {
                     spacing: 0
 
                     Kirigami.Heading {
                         text: i18nd("kdeconnect-app", "Devices")
+                        color: "#edf5ff"
                         elide: Qt.ElideRight
 
                         Layout.fillWidth: true
@@ -118,6 +133,13 @@ Kirigami.ApplicationWindow {
                     }
 
                     QQC2.ToolButton {
+                        palette.button: "#14213a"
+                        palette.buttonText: "#edf5ff"
+                        background: Rectangle {
+                            radius: 8
+                            color: parent.down ? "#16405a" : (parent.hovered ? "#183653" : "#14213a")
+                            border.color: parent.hovered ? "#39dcff" : "#30466b"
+                        }
                         text: i18nc("@action:button", "Refresh")
                         icon.name: 'view-refresh-symbolic'
                         display: QQC2.AbstractButton.IconOnly
@@ -155,6 +177,8 @@ Kirigami.ApplicationWindow {
                         property: "status"
                         delegate: Kirigami.ListSectionHeader {
                             width: ListView.view.width
+                            color: "#66dfff"
+                            background: Rectangle { color: "#101a30" }
                             text: switch (parseInt(section)) {
                             case DevicesModel.Paired:
                                 return i18nd("kdeconnect-app", "Remembered");
@@ -167,6 +191,7 @@ Kirigami.ApplicationWindow {
                     }
                     Kirigami.PlaceholderMessage {
                         text: i18nd("kdeconnect-app", "No devices found")
+                        icon.color: "#39dcff"
                         icon.name: 'edit-none-symbolic'
                         anchors.centerIn: parent
                         width: parent.width - (Kirigami.Units.largeSpacing * 4)
@@ -177,6 +202,19 @@ Kirigami.ApplicationWindow {
                     }
                     delegate: QQC2.ItemDelegate {
                         id: delegate
+                        palette.window: "#0b1224"
+                        palette.windowText: "#edf5ff"
+                        palette.text: "#edf5ff"
+                        palette.button: "#101a30"
+                        palette.buttonText: "#edf5ff"
+                        palette.highlight: "#123b55"
+                        palette.highlightedText: "#ffffff"
+                        background: Rectangle {
+                            radius: 10
+                            color: delegate.highlighted ? "#12344d" : (delegate.hovered ? "#142943" : "#0e172a")
+                            border.width: delegate.highlighted || delegate.hovered ? 1 : 0
+                            border.color: delegate.highlighted ? "#39dcff" : "#273b5c"
+                        }
                         icon.name: iconName
                         text: Kirigami.MnemonicData.richTextLabel
                         Accessible.name: Kirigami.MnemonicData.plainTextLabel ?? model.name // fallback needed for KF < 6.12
@@ -220,10 +258,20 @@ Kirigami.ApplicationWindow {
                 Layout.fillWidth: true
                 Layout.preferredHeight: pageStack.globalToolBar.preferredHeight
                 position: QQC2.ToolBar.Footer
+                palette.window: "#0b1224"
+                palette.windowText: "#edf5ff"
+                palette.button: "#14213a"
+                palette.buttonText: "#edf5ff"
+                background: Rectangle {
+                    color: "#0b1224"
+                    border.color: "#263b62"
+                    border.width: 1
+                }
 
                 contentItem: RowLayout {
                     spacing: Kirigami.Units.smallSpacing
                     QQC2.Label {
+                        color: "#a9bdd8"
                         text: announcedNameProperty.value
                         elide: Qt.ElideRight
 
@@ -239,6 +287,13 @@ Kirigami.ApplicationWindow {
                     }
 
                     QQC2.ToolButton {
+                        palette.button: "#14213a"
+                        palette.buttonText: "#edf5ff"
+                        background: Rectangle {
+                            radius: 8
+                            color: parent.down ? "#16405a" : (parent.hovered ? "#183653" : "#14213a")
+                            border.color: parent.hovered ? "#39dcff" : "#30466b"
+                        }
                         text: i18nc("@action:button", "Settings")
                         icon.name: "settings-configure"
                         display: QQC2.AbstractButton.IconOnly
