@@ -178,9 +178,16 @@ Kirigami.ScrollablePage {
             PluginItem {
                 readonly property QtObject sms: SmsDbusInterfaceFactory.create(root.currentDevice.id())
                 pluginName: "sms"
-                name: i18n("SMS Messages")
+                name: i18n("Open SMS Messages")
                 onClick: () => sms.launchApp();
                 section: "control"
+                device: root.currentDevice
+            },
+            PluginItem {
+                pluginName: "contacts"
+                name: i18n("Sync Contacts")
+                onClick: () => root.currentDevice.pluginCall("contacts", "synchronizeRemoteWithLocal")
+                section: "action"
                 device: root.currentDevice
             },
             PluginItem {
