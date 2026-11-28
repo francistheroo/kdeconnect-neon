@@ -13,6 +13,17 @@ import org.kde.config as KConfig
 
 Kirigami.ApplicationWindow {
     id: root
+    palette.window: "#080d1d"
+    palette.windowText: "#edf5ff"
+    palette.base: "#0d1628"
+    palette.alternateBase: "#111d33"
+    palette.text: "#edf5ff"
+    palette.button: "#14213a"
+    palette.buttonText: "#edf5ff"
+    palette.highlight: "#123b55"
+    palette.highlightedText: "#ffffff"
+    palette.link: "#39dcff"
+    palette.placeholderText: "#8295b2"
     // Ubuntu Connect neon workspace background.
     background: Rectangle {
         gradient: Gradient {
