@@ -13,6 +13,32 @@ import org.kde.config as KConfig
 
 Kirigami.ApplicationWindow {
     id: root
+    // Ubuntu Connect neon workspace background.
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#070b18" }
+            GradientStop { position: 0.52; color: "#10132b" }
+            GradientStop { position: 1.0; color: "#080d1c" }
+        }
+        Rectangle {
+            width: parent.width * 0.42
+            height: width
+            radius: width / 2
+            x: parent.width * 0.58
+            y: -height * 0.55
+            color: "#1827b8"
+            opacity: 0.10
+        }
+        Rectangle {
+            width: parent.width * 0.34
+            height: width
+            radius: width / 2
+            x: -width * 0.48
+            y: parent.height * 0.58
+            color: "#00c8ff"
+            opacity: 0.08
+        }
+    }
     property int columnWidth: Kirigami.Units.gridUnit * 13
     minimumWidth: Kirigami.Units.gridUnit * 15
     minimumHeight: Kirigami.Units.gridUnit * 15
