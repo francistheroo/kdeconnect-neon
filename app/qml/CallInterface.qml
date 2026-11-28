@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import QtMultimedia
 
 Item {
     id: root
@@ -8,11 +9,44 @@ Item {
     property string phoneNumber: qsTr("Mobile phone")
     property bool incoming: true
     property bool muted: false
+    property bool ringing: true
+    property bool ringtoneEnabled: true
+    property url ringtoneSource: "file:///usr/share/sounds/freedesktop/stereo/phone-incoming-call.oga"
     property string statusText: incoming ? qsTr("Incoming call") : qsTr("Calling…")
     signal answerRequested()
     signal rejectRequested()
     signal muteRequested()
     signal endCallRequested()
+
+    SoundEffect {
+        id: ringtone
+        source: root.ringtoneSource
+        loops: SoundEffect.Infinite
+        volume: 0.75
+        Component.onCompleted: {
+            if (root.incoming && root.ringing && root.ringtoneEnabled && !root.muted)
+                play()
+        }
+    }
+
+    onRingingChanged: {
+        if (root.ringing && root.incoming && root.ringtoneEnabled && !root.muted)
+            ringtone.play()
+        else
+            ringtone.stop()
+    }
+    onMutedChanged: {
+        if (root.muted)
+            ringtone.stop()
+        else if (root.incoming && root.ringing && root.ringtoneEnabled)
+            ringtone.play()
+    }
+    onIncomingChanged: {
+        if (!root.incoming)
+            ringtone.stop()
+        else if (root.ringing && root.ringtoneEnabled && !root.muted)
+            ringtone.play()
+    }
     implicitWidth: 350
     implicitHeight: 330
 
@@ -88,7 +122,7 @@ Item {
                         text: "↙"
                         palette.button: "#351b2b"
                         palette.buttonText: "#ff6684"
-                        onClicked: root.incoming ? root.rejectRequested() : root.endCallRequested()
+                        onClicked: { root.ringing = false; root.incoming ? root.rejectRequested() : root.endCallRequested() }
                     }
                     QQC2.Label {
                         Layout.alignment: Qt.AlignHCenter
@@ -103,7 +137,7 @@ Item {
                         text: root.muted ? "×" : "♪"
                         palette.button: "#352c19"
                         palette.buttonText: "#ffd36b"
-                        onClicked: root.muteRequested()
+                        onClicked: { root.muted = !root.muted; root.muteRequested() }
                     }
                     QQC2.Label {
                         Layout.alignment: Qt.AlignHCenter
@@ -119,7 +153,7 @@ Item {
                         palette.button: "#123b32"
                         palette.buttonText: "#43e6a4"
                         enabled: root.incoming
-                        onClicked: root.answerRequested()
+                        onClicked: { root.ringing = false; root.answerRequested() }
                     }
                     QQC2.Label {
                         Layout.alignment: Qt.AlignHCenter
